@@ -1,52 +1,48 @@
-
-let lista = document.getElementById("lista");
-let comprados = document.getElementById("comprados");
-let faltando = document.getElementById("faltando");
-
+// Função para adicionar item na lista
 function adicionarItem() {
-  let input = document.getElementById("itemInput");
-  let nomeProduto = input.value.trim();
+  const input = document.getElementById('itemInput');
+  const lista = document.getElementById('lista');
 
-  if (nomeProduto === "") {
-    alert("Digite o nome de um produto!");
+  const valor = input.value.trim(); // Pega o valor e remove espaços nas extremidades
+
+  if (valor === '') {
+    alert('Por favor, digite o nome do produto.');
     return;
   }
 
-  let li = document.createElement("li");
-  
-  let span = document.createElement("span");
-  span.textContent = nomeProduto;
-  span.onclick = function () {
-    li.classList.toggle("comprado");
-    atualizarContagem();
-  };
+  // Cria um novo item da lista
+  const li = document.createElement('li');
+  li.textContent = valor;
 
-  let botaoExcluir = document.createElement("button");
-  botaoExcluir.textContent = "❌";
-  botaoExcluir.onclick = function () {
-    li.remove();
-    atualizarContagem();
-  };
+  // Adiciona evento para marcar como comprado ao clicar (exemplo)
+  li.addEventListener('click', function () {
+    this.classList.toggle('comprado');
+    atualizarContadores();
+  });
 
-  li.appendChild(span);
-  li.appendChild(botaoExcluir);
+  // Adiciona o item na lista
   lista.appendChild(li);
 
-  input.value = "";
-  atualizarContagem();
+  // Limpa o campo e foca novamente para facilitar a digitação
+  input.value = '';
+
+
+  atualizarContadores();
 }
 
-function atualizarContagem() {
-  let itens = lista.querySelectorAll("li");
-  let comprados = lista.querySelectorAll(".comprado").length;
-  let total = itens.length;
-  let faltando = total - comprados;
-
-  compradosSpan.textContent = comprados;
-  faltandoSpan.textContent = faltando;
-}
-
+// Função para limpar a lista
 function limparLista() {
-  lista.innerHTML = "";
-  atualizarContagem();
+  const lista = document.getElementById('lista');
+  lista.innerHTML = '';
+  atualizarContadores();
+}
+
+// Atualiza os contadores de comprados e faltando
+function atualizarContadores() {
+  const lista = document.getElementById ("lista")
+  const itens = lista.getElementsByTagName("li");
+  const comprados = lista.getElementsByClassName("comprado");
+
+  document.getElementById('comprados').textContent = comprados.length;
+  document.getElementById('faltando').textContent = itens.length - comprados.length;
 }

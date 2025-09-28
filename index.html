@@ -1,28 +1,26 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lista de Compras</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="caixa">
-    <h1> Lista de Compras</h1>
+    <h1>Lista de Compras</h1>
 
-    <div class="input-group">
-      <input type="text" id="itemInput" placeholder="Digite o nome do produto">
-      <button onclick="adicionarItem()">Adicionar</button>
-    </div>
+    <label for="itemInput">Nome do produto:</label>
+    <input type="text" id="itemInput" />
+
+    <button onclick="adicionarItem()">Adicionar</button>
 
     <ul id="lista"></ul>
 
-    <div class="info">
-      <p>Comprados: <span id="comprados">0</span></p>
-      <p>Faltando: <span id="faltando">0</span></p>
-    </div>
+    <p>Comprados: <span id="comprados">0</span></p>
+    <p>Faltando: <span id="faltando">0</span></p>
 
-    <button id="limparLista" onclick="limparLista()">🗑 Limpar Lista</button>
+    <button onclick="limparLista()">🗑 Limpar Lista</button>
   </div>
 
   <script src="script.js"></script>
