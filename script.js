@@ -1,30 +1,30 @@
-// Função para adicionar item na lista
+
 function adicionarItem() {
   const input = document.getElementById('itemInput');
   const lista = document.getElementById('lista');
 
-  const valor = input.value.trim(); // Pega o valor e remove espaços nas extremidades
+  const valor = input.value.trim(); 
 
   if (valor === '') {
-    alert('Por favor, digite o nome do produto.');
+    alert('Por favor, digite o nome do produto.')
     return;
   }
 
-  // Cria um novo item da lista
-  const li = document.createElement('li');
+  
+  const li = document.createElement('li')
   li.textContent = valor;
 
-  // Adiciona evento para marcar como comprado ao clicar (exemplo)
+  
   li.addEventListener('click', function () {
-    this.classList.toggle('comprado');
-    atualizarContadores();
+    this.classList.toggle('comprado')
+    atualizarContadores()
   });
 
-  // Adiciona o item na lista
+  
   lista.appendChild(li);
 
-  // Limpa o campo e foca novamente para facilitar a digitação
-  input.value = '';
+  
+  input.value = ''
 
 
   atualizarContadores();
